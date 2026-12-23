@@ -1,0 +1,8 @@
+Lemma 2, r=2: minimum of e-4n+7r over all subsets of 24 directions: 0 (exhaustive, 13431 sets visited)
+Lemma 2, r=3: minimum of e-4n+7r over all subsets of 26 directions: 0 (exhaustive, 49940 sets visited)
+Lemma 2, r=4: smallest e-4n+7r found by local search among 80 directions: 0 (not exhaustive)
+Lemma 2, r=5: smallest e-4n+7r found by local search among 242 directions: 0 (not exhaustive)
+Lemma 2, r=6: smallest e-4n+7r found by local search among 728 directions: 1 (not exhaustive)
+point sets: 2500; components with >= 3 points: 2320, of which 2311 have kernel inside 1-perp and satisfy 2k <= e-1
+rigid sets: 117, smallest e-4n+7d = 0; non-rigid sets: 2383, all with n-1-d <= sum k + 1
+OK

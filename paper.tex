@@ -1,0 +1,233 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.4em}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\sm}{\setminus}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\rk}{rank}
+
+\title{\vspace{-7ex}Unit distances among $n$ points in $\R^d$ for $2d\le n\le(5d-3)/2$\\ (a finite range of Erd\H{o}s Problem \#1085)}
+\author{Fernando Moreno Ruiz}
+\date{23 December 2026\vspace{-2ex}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $f_d(n)$ be the largest number of pairs at distance exactly $1$ among $n$
+distinct points of $\R^d$. We prove that $f_d(n)=\binom n2-4n+7d$ whenever
+$d\ge3$ and $2d\le n\le(5d-3)/2$. The main step is a lemma of independent
+interest: among $n$ distinct unit vectors of $\R^r$ at least $4n-7r$ pairs are
+not orthogonal. An elementary proof gives exact values in a finite cardinality range for each dimension. The general estimation problem, including the unresolved fixed-dimensional cases, remains open.
+\end{abstract}
+
+\section{Exact values near the cross-polytope}
+
+Points are distinct, and distances smaller than $1$ are allowed.
+
+\begin{theorem}\label{main}
+If $d\ge3$ and $2d\le n\le\frac{5d-3}2$, then
+\[
+f_d(n)=\binom n2-4n+7d .
+\]
+In other words, $2d+j$ points of $\R^d$ in this range always have at least $d+4j$ pairs at distance
+different from $1$, and this is attained. If moreover $2n\le5d-4$, every
+extremal set lies on a sphere of radius $1/\sqrt2$.
+\end{theorem}
+
+\begin{lemma}\label{orth}
+Among $n$ distinct unit vectors of $\R^r$ there are at least $4n-7r$ pairs that are not
+orthogonal \textup{(}for all $n,r\ge0$\textup{)}. Equality is possible for every $n$ with $2r\le n\le 2r+2\lfloor r/2\rfloor$.
+\end{lemma}
+
+\paragraph{Earlier exact values.} The working report of Erd\H{o}s Problem a Day \cite[Theorem~1]{EPD} treats $n\le2d$. An earlier note by the present author \cite{FMR} proves $f_d(2d+1)=2d^2-4$ for $d\ge4$ with a finite graph enumeration. Theorem~\ref{main} contains those values for $d\ge5$ and gives an elementary proof. The entire dimension-four problem for $n\ge5$ was determined by Brass and van Wamelen \cite{Br,vW}. The small-cardinality question is distinct from the fixed-dimensional large-cardinality perspective surveyed in \cite[\S5.2]{BMP}.
+
+\paragraph{Optimised Lenz configurations.} For even $d=2p\ge6$, Swanepoel \cite[Proposition~9]{Sw} determines, for every $n\ge1$, the maximum $f_d^L(n)$ within the class of Lenz configurations. Substituting $n=2d+j$, $0\le j\le d$, gives
+\[
+f_d^L(2d+j)=\binom{2d+j}{2}-d-4j.
+\]
+Thus the even-dimensional lower bound in our interval is already supplied by that proposition. Swanepoel's Corollary~2 identifies $f_d^L(n)$ with the unrestricted $f_d(n)$ for all sufficiently large $n$, with a threshold depending on $d$. Our theorem establishes the unrestricted upper bound in an explicit interval near $2d$.
+
+\paragraph{Contribution and range.} Relative to \cite{FMR}, the additional exact values have $2d+2\le n\le\lfloor(5d-3)/2\rfloor$. The first is $f_7(16)=105$. Further endpoint values are
+\[
+\begin{array}{c|rrrrr}
+d&7&8&9&10&11\\
+n&16&18&21&23&26\\
+f_d(n)&105&137&189&231&298
+\end{array}
+\]
+The proof also forces every extremizer onto a sphere of radius $1/\sqrt2$ when $2n\le5d-4$. Our literature audit, completed on 23 December 2026, located no earlier unrestricted upper bound covering this additional band, or the distinct-vector inequality of Lemma~\ref{orth}. We therefore present these statements as new to the best of our knowledge. The supplementary \texttt{LITERATURE.md} records the exact comparisons and access limitations. The general estimation question in Erd\H{o}s Problem~\#1085 remains open.
+
+\paragraph{Related orthogonal-representation bounds.} Rosenfeld's theorem \cite{Ro}, in the form stated by Deaett and Hall \cite[Theorem~1.6]{DH}, gives rank at least $n/2$ for a connected triangle-free support graph on $n\ge2$ vertices. Deaett \cite{De} studies this bound and its equality cases. F\"uredi and Stanley \cite{FS} study families in which every small subset contains an orthogonal pair. Balla, Letzter and Sudakov \cite{BLS} develop the connection with forbidden subgraphs. Lemma~\ref{orth} bounds the total number of nonzero products while allowing triangles, subject to distinct real unit vectors. In its Gram formulation this hypothesis is $G_{ij}<1$ for $i\ne j$. The usual minimum semidefinite rank permits repeated vectors. For example, three equal unit vectors in dimension one have three nonorthogonal pairs, below the proposed bound $4\cdot3-7=5$.
+
+Our closed-neighborhood deletion restricts to vectors already in $v^\perp$. Mitchell, Narayan and Zimmer \cite[\S2.2]{MNZ} study the related projection-based orthogonal removal. Low-order frame energies also lead to sparse Gram matrices, with repeated vectors among the standard minimizers \cite{GP}. These results give context for the distinct-vector hypothesis used here.
+
+\section{Orthogonal pairs: proof of Lemma \ref{orth}}\label{sec:orth}
+
+Let $V$ be a set of $n$ distinct unit vectors in a Euclidean space of dimension $r$. Let $H$ be the graph on $V$ that joins two
+vectors if they are \emph{not} orthogonal. Write $e(V)$ for its number of edges, $\deg v$ for the degree, $N(v)$ for the set of neighbours and $N[v]=N(v)\cup\{v\}$.
+An edge \emph{touches} $T\subset V$ if at least one of its ends is in $T$. Let $t(T)$ be the number of such edges, so $e(V)=t(T)+e(V\sm T)$.
+
+We prove $e(V)\ge4n-7r$ by induction on $n$, for all $r$ at once. The case $n=0$ is trivial.
+
+\paragraph{Reduction.} \emph{If $T\ne\emptyset$, $V\sm T$ lies in a subspace of dimension $r-s$, and
+\begin{equation}\label{red}
+t(T)\ge4|T|-7s ,
+\end{equation}
+then we are done}, because $e(V)\ge4|T|-7s+4(n-|T|)-7(r-s)=4n-7r$ by induction.
+
+\paragraph{(a) A vector with $\deg v\ge4$, or with $\deg v\le1$.} If $\deg v\ge4$, take $T=\{v\}$ and $s=0$. In general, all vectors outside $N[v]$ are orthogonal
+to $v$, so $T=N[v]$ satisfies the hypothesis with $s=1$, and \eqref{red} asks for $t(T)\ge4\deg v-3$. If $\deg v=0$ this is $t\ge-3$. If $\deg v=1$ it is $t\ge1$. Both hold.
+\emph{From now on all degrees are $2$ or $3$.}
+
+\paragraph{(b) Two neighbours.} Every $v\in V$ has a neighbour $a\ne-v$, because $\deg v\ge2$. Two proportional unit vectors are equal or opposite, so $v$ and $a$ are linearly independent.
+Let $T=N[v]\cup N[a]$. A vector outside $T$ is orthogonal to both $v$ and $a$, so $s=2$, and \eqref{red} asks for
+\[
+t(T)\ge4|T|-14 .
+\]
+Here $|T|=\deg v+\deg a-c$, where $c$ is the number of common neighbours.
+\begin{itemize}
+\item $|T|\le4$. We need at most $2$, and $v$ alone touches at least $2$ edges.
+\item $|T|=5$ with degrees $3$ and $2$ and $c=0$. We need $6$. The edges at $v$ or $a$ are $1+2+1=4$. Each of the other three vectors of $T$ is an end of only one of these, and has degree at least $2$, so it needs another edge. One edge serves at most two of them, so there are at least two more.
+\item $|T|=5$ with degrees $3$ and $3$ and $c=1$. We need $6$. The edges at $v$ or $a$ are $3+3-1=5$. Each of the two vectors of $T$ that is a neighbour of only one of $v$ and $a$ needs another edge, so there is at least one more.
+\item $|T|=6$. Then $\deg v=\deg a=3$ and $c=0$.
+\end{itemize}
+So we are done unless \emph{every} pair of neighbours $v,a$ with $a\ne-v$ has $\deg v=\deg a=3$ and no common neighbour. Assume this.
+
+\paragraph{(c) The remaining graph.}
+\begin{itemize}
+\item Every vector has a neighbour that is not its opposite, so all degrees are $3$.
+\item There are no opposite pairs. Suppose $v,-v\in V$. They have the same neighbours apart from each other, and there are two of these. Let $y$ be one of them. Then $v$ and $y$ are neighbours, $y\ne-v$, and $-v$ is a common neighbour. This is excluded.
+\item Hence no pair of neighbours has a common neighbour: $H$ has no triangle.
+\end{itemize}
+Take neighbours $v,a$ and $T$ as in (b), with $N(v)=\{a,b,b'\}$ and $N(a)=\{v,c,c'\}$. We need $t(T)\ge10$. Let $x$ be the number of edges among $b,b',c,c'$. Since there are no triangles, $bb'$ and $cc'$ are not edges, and $x\le4$.
+There are $5+x$ edges inside $T$, and the six degrees add up to $18$. So $t(T)=18-(5+x)=13-x$, which is at least $10$ if $x\le3$.
+
+If $x=4$, the sets $\{v,c,c'\}$ and $\{a,b,b'\}$ are joined completely. All degrees are used up, so $T$ is a connected component of $H$, with $9$ edges. All other vectors are orthogonal to $T$. The vectors $v,c,c'$ are
+pairwise orthogonal, so $T$ spans dimension at least $3$. Take $s=3$ in \eqref{red}: we need $9\ge24-21$. This proves the bound.
+
+\paragraph{Equality.} In a plane with orthonormal basis $e_1,e_2$ let $x=\frac{3e_1+4e_2}5$ and $x'=\frac{-4e_1+3e_2}5$. The sets $\{\pm e_1,\pm e_2\}$, the same with $x$, and the same with $x,x'$ have
+$4,5,6$ vectors and $2,6,10$ non-orthogonal pairs, that is, $4\cdot|\cdot|-14$. Take one of these in each of $\lfloor r/2\rfloor$ pairwise orthogonal planes and, if $r$ is odd, add
+$\pm e$ in the remaining direction ($1=4\cdot2-7$). Vectors in different summands are orthogonal, so the counts add up to $4n-7r$. \qed
+
+\section{The quadratic form of a point set}\label{sec:form}
+
+Let $P\subset\R^d$ have $n$ points. From now on $H$ is the graph on $P$ that joins $p,q$ if $|p-q|\ne1$, and $e$ is its number of edges. Let $M$ be the symmetric
+matrix with $M_{pp}=1$ and $M_{pq}=1-|p-q|^2$ for $p\ne q$. Then $M_{pq}=0$ exactly when $|p-q|=1$, and $M_{pq}<1$ for $p\neq q$, because the points are distinct. If $\sum_px_p=0$, expanding $|p-q|^2=|p|^2+|q|^2-2\ip pq$ gives
+\begin{equation}\label{star}
+x^TMx=-\sum_{p, q}x_px_q|p-q|^2=2\Bigl|\sum_px_p\,p\Bigr|^2\ge0 .
+\end{equation}
+Let $\one$ be the all-ones vector and $\one^\perp=\{x:\sum x_p=0\}$. The matrix $M$ is block diagonal with one block $M_C$ for each connected component $C$ of $H$. Let $n_C$, $e_C$ be the numbers of vertices and edges of $C$ and $k_C=\dim\ker M_C$.
+
+\begin{lemma}\label{comp}
+Let $C$ be a component with $n_C\ge3$. If $\ker M_C\subset\one^\perp$, then $2k_C\le e_C-1$.
+\end{lemma}
+\begin{proof}
+Let $\alpha$ be the largest number of pairwise non-adjacent vertices of $C$.
+
+\emph{Step 1: $n_C-\alpha\le\lceil e_C/2\rceil$.} Choose a spanning tree of $C$ and a root. Orient the edges outside the tree arbitrarily. Then go through the vertices other than the root, from the leaves towards the root, and orient the edge from each vertex to its parent
+so that the number of edges entering the vertex becomes even. This is possible, since all its other edges are already oriented. At the end every vertex except perhaps the root has even in-degree. Let $S$ be the set of vertices with positive in-degree. Every edge enters a vertex of $S$, so
+the complement of $S$ has no edges and $n_C-|S|\le\alpha$. The vertices of $S$ have in-degree at least $2$, except perhaps the root, with at least $1$. So $e_C\ge2|S|-1$, and $n_C-\alpha\le|S|\le\lceil e_C/2\rceil$.
+
+\emph{Step 2: $M_C$ has at least $\alpha$ positive eigenvalues.} If $x$ is supported on pairwise non-adjacent vertices, then $x^TM_Cx=|x|^2$. So $M_C$ is positive definite on a subspace of dimension $\alpha$. In particular $\rk M_C\ge\alpha$.
+
+\emph{Step 3: the case $\rk M_C\ge\alpha+1$.} Then $k_C\le n_C-\alpha-1\le\lceil e_C/2\rceil-1\le\frac{e_C-1}2$, as claimed.
+
+\emph{Step 4: the case $\rk M_C=\alpha$.} By Step 2 all nonzero eigenvalues are positive, so $M_C$ is the Gram matrix of vectors $u_p\in\R^\alpha$, $p\in C$. They are unit vectors, and they are distinct since $\ip{u_p}{u_q}=M_{pq}<1$. Two of them are orthogonal exactly when they are not adjacent in $C$. So $\alpha$ of them form an orthonormal basis $B$, and the other $k_C=n_C-\alpha$ form a set $O$. If $k_C=0$ there is nothing to prove, because $e_C\ge2$.
+
+The image of a symmetric matrix is the orthogonal complement of its kernel. As $\ker M_C\subset\one^\perp$, there is $x$ with $M_Cx=\one$. Put $w=\sum_px_pu_p$. Then
+$\ip w{u_q}=(M_Cx)_q=1$ for every $q\in C$. Taking $u_q\in B$ gives $w=\sum_{b\in B}b$.
+
+Let $u\in O$. It is adjacent to the elements of $B$ that occur in its expansion in the basis $B$.
+\begin{itemize}
+\item Only one occurs: then $u=\pm b$. But $u\ne b$, and $u=-b$ would give $\ip wu=-1$.
+\item Only two occur: then $u=\lambda b+\mu b'$ with $\lambda^2+\mu^2=1$ and $\lambda+\mu=\ip wu=1$. Hence $\lambda\mu=0$, a contradiction.
+\end{itemize}
+So each $u\in O$ is adjacent to at least three elements of $B$, and $e_C\ge3k_C\ge2k_C+1$.
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}\label{sec:proof}
+
+\paragraph{Lower bound for $f_d(n)$.} Take the $n$ unit vectors of $\R^d$ from the equality case of Lemma~\ref{orth} and divide them by $\sqrt2$. For unit vectors $u,v$ we have $\bigl|\frac u{\sqrt2}-\frac v{\sqrt2}\bigr|^2=1-\ip uv$, so orthogonal means distance $1$. In our range $n-2d\le\frac{d-3}2\le2\lfloor d/2\rfloor$, so the equality case applies.
+
+\paragraph{Upper bound.} We show $e\ge4n-7d$. Let $D=\{x\in\R^n:\ \sum x_p=0,\ \sum x_p\,p=0\}$ be the space of affine dependences of $P$. It is given by $d+1$ linear equations, so $\dim D\ge n-1-d$.
+
+\paragraph{Case 1: some $y\in\ker M$ has $\sum y_p\ne0$.} \emph{This case works for every $n$.} Every $x\in\R^n$ can be written as $x=x_0+\lambda y$ with $x_0\in\one^\perp$. Since $My=0$, $x^TMx=x_0^TMx_0\ge0$ by \eqref{star}. So $M$ is positive semidefinite. If $x\in D$, then $x^TMx=0$ by \eqref{star}, hence $Mx=0$. So $\ker M$ contains $D$ and also $y\notin D$, and $\dim\ker M\ge n-d$. Therefore $\rk M\le d$, and $M$ is the Gram matrix of $n$ vectors $u_p\in\R^d$. They are unit vectors, distinct because $M_{pq}<1$, and
+$u_p,u_q$ are orthogonal exactly when $|p-q|=1$. Lemma~\ref{orth} with $r=d$ gives $e\ge4n-7d$.
+
+\paragraph{Case 2: $\ker M\subset\one^\perp$.} Let $x\in D$. The form \eqref{star} is positive semidefinite on $\one^\perp$ and vanishes at $x$, so by the Cauchy--Schwarz inequality $z^TMx=0$ for all $z\in\one^\perp$. Hence $Mx=\lambda(x)\one$ for a number $\lambda(x)$. The map $\lambda:D\to\R$ is linear, and its kernel is contained in $\ker M$. So
+\begin{equation}\label{count}
+n-1-d\le\dim D\le\dim\ker M+1=1+\sum_Ck_C .
+\end{equation}
+A component with one vertex has $k_C=0$. So does a component with two vertices: $M_C=\bigl(\begin{smallmatrix}1&m\\m&1\end{smallmatrix}\bigr)$ with $m<1$ is singular only for $m=-1$, and then $(1,1)$ is in the kernel and not in $\one^\perp$.
+By \eqref{count}, $\sum_Ck_C\ge n-2-d\ge d-2\ge1$, so there is at least one component with three or more vertices. Lemma~\ref{comp} applies to all of these, and
+\[
+2(n-2-d)\le\sum_{n_C\ge3}2k_C\le\sum_{n_C\ge3}(e_C-1)\le e-1 .
+\]
+So $e\ge2n-2d-3$. This is at least $4n-7d$ if $2n\le5d-3$, and larger if $2n\le5d-4$.
+
+\paragraph{The sphere.} If $2n\le5d-4$, an extremal set has $e=4n-7d$, so it is in Case~1. There $\bigl|\frac{u_p}{\sqrt2}-\frac{u_q}{\sqrt2}\bigr|^2=1-M_{pq}=|p-q|^2$. So $P$ is congruent to $\{u_p/\sqrt2\}$, which lies on a sphere of radius $1/\sqrt2$. \qed
+
+\section{\texorpdfstring{A complete example: $d=5$, $n=11$}{A complete example: d=5, n=11}}\label{sec:ex}
+
+The theorem gives $f_5(11)=55-44+35=46$, that is, $9$ pairs at distance different from $1$.
+
+\paragraph{The set.} $\frac{\pm e_1}{\sqrt2},\dots,\frac{\pm e_5}{\sqrt2}$ and $z=\frac{3e_1+4e_2}{5\sqrt2}$. The five opposite pairs are at squared distance $2$. The squared distances from $z$ to $\frac{e_1}{\sqrt2},\frac{-e_1}{\sqrt2},\frac{e_2}{\sqrt2},\frac{-e_2}{\sqrt2}$ are $\frac25,\frac85,\frac15,\frac95$. All other squared distances are $\frac12+\frac12=1$. So there are $5+4=9$ exceptional pairs.
+
+\paragraph{No set does better.} In Case~1, Lemma~\ref{orth} with $n=11$, $r=5$ gives $e\ge44-35=9$. (For the set above the induction runs as follows. The vector $z$ has degree $4$ and is removed with $4$ edges. Then each opposite pair is removed with one edge, and the dimension drops by one: $4+5=9$.) In Case~2, \eqref{count} gives $\sum k_C\ge11-2-5=4$, so $e\ge2\cdot4+1=9$.
+
+\section{Outside the range}\label{sec:out}
+
+Case~1 never fails, so any set with $e<4n-7d$ is in Case~2. Two such sets are known. Put $R^2=\frac{5+\sqrt5}{10}$ and $h^2=\frac{5-\sqrt5}{10}$, so $R^2+h^2=1$. A regular pentagon with circumradius $R$ has side $1$, and one with circumradius $h$ has diagonal $1$.
+\begin{itemize}
+\item $d=3$, $n=7$: a pentagon with circumradius $R$ and the two points at height $\pm h$ over its centre. The exceptional pairs are the five diagonals and the pair of apices, so $e=6<7=4n-7d$. Here $f_3(7)=15$ \cite[Theorem~2]{EPD}.
+\item $d=4$, $n=10$: the two pentagons in orthogonal planes with the same centre. Here $e=5+5=10<12=4n-7d$, and $f_4(10)=35$ by \cite[Theorem~1]{vW}.
+\end{itemize}
+
+\begin{conjecture}\label{conj}
+For $d\ge6$, $f_d(n)=\binom n2-4n+7d$ for all $2d\le n\le3d$ if $d$ is even, and for all $2d\le n\le3d-1$ if $d$ is odd.
+\end{conjecture}
+
+\noindent This is not proved. The lower bound holds, by Lemma~\ref{orth}. What is missing is Case~2 for $n>\frac{5d-3}2$. For given $d$, in a counterexample with $n$ smallest every point has at most three exceptional pairs: a point with four or more could be removed.
+
+\section{Computations and disclosure}\label{sec:comp}
+
+\textbf{The proof uses no computation.} The package has three programs, in exact arithmetic, which serve as tests only.
+\begin{itemize}
+\item \texttt{construction.py}: the extremal sets for $3\le d\le25$, the example above, the comparison with Swanepoel's formula, and the two sets of Section~\ref{sec:out} in $\mathbb Q(\sqrt5)$.
+\item \texttt{lemmas.py}: Lemma~\ref{orth} on all subsets of two small sets of directions in $\R^2$ and $\R^3$, and by local search in $\R^4$, $\R^5$, $\R^6$; Lemma~\ref{comp} and both cases of Section~\ref{sec:proof} on $2500$ sets of integer points.
+\item \texttt{independent\_check.py}: a separate implementation checks $1301$ constructions in dimensions $0$ through $50$, the five endpoint values above, and all $27476$ connected labelled graphs on at most six vertices for Step~1 of Lemma~\ref{comp}.
+\item The programs include negative controls: altered inputs, or statements with one hypothesis removed, that must fail.
+\end{itemize}
+
+\paragraph{Verification.} An independent Codex agent rederived the proof from the source manuscript. The accompanying exact-arithmetic programs check the constructions, examples, and deliberately altered inputs. These computations provide supplementary controls. The inequalities in Sections~2--4 are established by the proofs given here.
+
+\paragraph{AI disclosure.} The initial statement, proof, and programs were produced by Claude agents in Claude Code. Codex agents subsequently reviewed the proof, checked the literature, and prepared this edition. The model versions of the earlier Claude sessions were not independently established for this edition. Fernando Moreno Ruiz has not checked the mathematics by hand. This preprint has undergone AI-assisted review. Human peer review and proof-assistant formalization remain pending.
+
+\clearpage
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{BLS} I.~Balla, S.~Letzter, B.~Sudakov, Orthonormal representations of $H$-free graphs, \emph{Discrete Comput. Geom.} 64 (2020), 654--670. \url{https://doi.org/10.1007/s00454-020-00185-0}.
+\bibitem{BMP} P.~Brass, W.~Moser, J.~Pach, \emph{Research Problems in Discrete Geometry}, Springer, 2005, \S5.2, pp.~191--199. \url{https://doi.org/10.1007/0-387-29929-7}.
+\bibitem{Br} P.~Brass, On the maximum number of unit distances among $n$ points in dimension four, in \emph{Intuitive Geometry} (Budapest, 1995), I.~B\'ar\'any and K.~B\"or\"oczky, eds., Bolyai Soc. Math. Stud. 6 (1997), 277--290.
+\bibitem{De} L.~Deaett, The minimum semidefinite rank of a triangle-free graph, \emph{Linear Algebra Appl.} 434 (2011), 1945--1955. \url{https://doi.org/10.1016/j.laa.2010.11.052}.
+\bibitem{DH} L.~Deaett, H.~T.~Hall, Orthogonal representations of Steiner triple system incidence graphs, \emph{Discrete Math.} 340 (2017), 3044--3054. \url{https://doi.org/10.1016/j.disc.2017.07.009}.
+\bibitem{EPD} Erd\H{o}s Problem a Day, working report on Problem \#1085, 29 July 2026. \url{https://erdosproblemaday.com/report/1085}. Accessed 23 December 2026.
+\bibitem{FMR} F.~Moreno Ruiz, \emph{Unit distances among $2d+1$ points in $\R^d$}, December 2026. \url{https://github.com/f3rnandomoreno/erdos-1085-unit-distances-2d-plus-1}, commit c562b0f4b92cced6be3c71c5086583b2e33e4efd.
+\bibitem{FS} Z.~F\"uredi, R.~P.~Stanley, Sets of vectors with many orthogonal pairs, \emph{Graphs Combin.} 8 (1992), 391--394. \url{https://math.mit.edu/~rstan/pubs/pubfiles/95.pdf}.
+\bibitem{GP} A.~Glazyrin, J.~Park, Repeated minimizers of $p$-frame energies, \emph{SIAM J. Discrete Math.} 34 (2020), 2411--2423. \url{https://doi.org/10.1137/19M1282702}.
+\bibitem{MNZ} L.~H.~Mitchell, S.~K.~Narayan, A.~M.~Zimmer, Lower bounds for minimum semidefinite rank from orthogonal removal and chordal supergraphs, \emph{Linear Algebra Appl.} 436 (2012), 525--536. \url{https://doi.org/10.1016/j.laa.2011.07.004}.
+\bibitem{Ro} M.~Rosenfeld, Almost orthogonal lines in $E^d$, in \emph{Applied Geometry and Discrete Mathematics: The Victor Klee Festschrift}, P.~Gritzmann and B.~Sturmfels, eds., DIMACS Ser. Discrete Math. Theoret. Comput. Sci. 4 (1991), 489--492. \url{https://doi.org/10.1090/dimacs/004/38}.
+\bibitem{Sw} K.~J.~Swanepoel, Unit distances and diameters in Euclidean spaces, \emph{Discrete Comput. Geom.} 41 (2009), 1--27. \url{https://doi.org/10.1007/s00454-008-9082-x}. Preprint \url{https://arxiv.org/abs/0707.0213}.
+\bibitem{vW} P.~van Wamelen, The maximum number of unit distances among $n$ points in dimension four, \emph{Beitr\"age Algebra Geom.} 40 (1999), 475--477. \url{https://emis.de/ft/10958}.
+\end{thebibliography}
+\end{document}

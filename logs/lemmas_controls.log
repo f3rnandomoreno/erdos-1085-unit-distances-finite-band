@@ -1,0 +1,6 @@
+fails, as it must: Lemma 2 for repeated vectors (3 copies of a basis of R^3: e=9 < 15)
+fails, as it must: Lemma 2 with 4n-7r+1
+fails, as it must: Lemma 3 when the kernel is not inside 1-perp (path with 2 edges, k=1)
+fails, as it must: e >= 4n-7d without a bound on n (d=4, n=10, e=10)
+fails, as it must: a square with the wrong unit (e=4 instead of 2)
+OK

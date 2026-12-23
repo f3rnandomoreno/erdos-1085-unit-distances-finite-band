@@ -1,0 +1,7 @@
+rejected: a repeated vector (repeated vector)
+rejected: a vector of another length (wrong length)
+rejected: a 13th vector outside the planes
+rejected: the count 4n-7d+1
+rejected: seven vectors in a plane
+rejected: n = 3d+1 (n out of range)
+OK
