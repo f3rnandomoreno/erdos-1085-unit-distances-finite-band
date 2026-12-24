@@ -1,6 +1,6 @@
 # Exact unit-distance counts near the cross-polytope
 
-Fernando Moreno Ruiz · 23 December 2026
+Fernando Moreno Ruiz · 23 December 2026 · Lean formalization added 24 December 2026
 
 The manuscript proves
 
@@ -9,6 +9,8 @@ The manuscript proves
 for every integer d >= 3 and 2d <= n <= floor((5d-3)/2). Here f_d(n) is the maximum number of unordered pairs at distance exactly one among n distinct points of real d-dimensional space. Distances below one are allowed. Every extremal set is spherical with radius 1/sqrt(2) when 2n <= 5d-4.
 
 The first exact value covered beyond the earlier note on n=2d+1 is f_7(16)=105. This preprint establishes a finite-cardinality part of Erdős Problem #1085. The general estimation problem remains open.
+
+Theorem 1 and Lemma 2 of the manuscript are formalized in Lean 4 in the lean/ directory.
 
 ## Proof and antecedents
 
@@ -30,22 +32,35 @@ The checks require Python 3.8 or later and its standard library. The script writ
 
 The four main checks cover explicit extremal sets, boundary examples in Q(sqrt(5)), small exact tests of the two lemmas, and altered inputs that must be rejected. The independent verification in code/independent_check.py checks the constructions and the connected-graph covering inequality by a separate implementation.
 
+Check the Lean formalization, with elan installed, from the lean/ directory
+
+    lake exe cache get
+    bash check.sh
+
+The first command downloads the compiled Mathlib and is needed only once. It takes about 7 GB of disk space. The script ends with LEAN CHECK PASSED. See lean/README.md for the statements, the correspondence with the manuscript and the places where the formal proof takes a different route.
+
 Build the PDF from its source with Tectonic
 
     tectonic paper.tex --outdir .
 
-Standard LaTeX with the packages listed in paper.tex can also compile the source. The supplied paper.pdf is the reviewed reading copy.
+Standard LaTeX with the packages listed in paper.tex can also compile the source. The supplied paper.pdf is built from this source.
 
 ## Contents
 
 - paper.pdf and paper.tex contain the statement, proof, examples and references.
+- lean/ contains the Lean 4 formalization, its audit and its own README.
 - code/ contains the original exact-arithmetic checks and the independent checker.
 - logs/ contains expected outputs.
-- referee/README.md records the scope of the independent AI review.
+- referee/README.md records the scope of the AI reviews.
 - LITERATURE.md records the completed bibliographic assessment, primary-source comparisons, and access limitations.
 - run_checks.sh executes the checks.
-- LICENSE covers the text under CC BY 4.0 and the code under MIT.
+- LICENSE covers the text under CC BY 4.0 and the code under MIT. Two definitions in lean/Erdos1085/Defs.lean come from Formal Conjectures under Apache 2.0.
 
 ## Preparation and review
 
-The initial mathematical manuscript and original checks were produced by Claude agents in Claude Code. Codex agents reviewed the proof, checked nearby literature, prepared this edition and rehearsed the review using the package. Earlier model versions were not independently established for this edition. Fernando Moreno Ruiz has not verified the proof by hand. Human peer review and proof-assistant formalization remain pending.
+The initial mathematical manuscript and original checks were produced by Claude agents in Claude Code. Codex agents reviewed the proof, checked nearby literature, prepared the edition of 23 December 2026 and rehearsed the review using the package. The model versions of those sessions were not independently established. The Lean formalization was written by a Claude Opus 5.6 agent in Claude Code, then rebuilt from a clean copy and compared with the manuscript by the coordinating Claude Opus 5.6 session, which also wrote the text about it. Another Claude agent then refereed the package without compiling it. Fernando Moreno Ruiz has not verified the proof by hand. Human peer review remains pending.
+
+## Versions
+
+- 23 December 2026, commit 70a25c8b55710308cba180fa7aa1b57d0aab1f46. Submitted to Erdős Problem a Day, where an AI referee marked it VERIFIED as a partial result on 24 December 2026, https://erdosproblemaday.com/submission/yknhcq
+- 24 December 2026. Adds the Lean formalization and updates the disclosure. The statements and proofs in Sections 1 to 6 of the manuscript are unchanged. That review does not cover this version.

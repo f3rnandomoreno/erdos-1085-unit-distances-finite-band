@@ -16,10 +16,25 @@ Separate audits checked the metadata and use of all thirteen bibliography entrie
 
 The completed assessment in `LITERATURE.md` found no earlier unrestricted upper bound for the additional band or the distinct-vector inequality among the sources examined. It records the three original texts that were unavailable and the later primary sources used to check their results. The novelty statement is qualified by “to the best of our knowledge”.
 
-Final manuscript source SHA-256
+Manuscript source SHA-256 of the edition of 23 December 2026
 
 ```text
 2aee59cf02332e533278e2802dda6b5e0cb2c797c5a84347db841e9127c19075
 ```
 
-This verdict concerns a partial result. These are AI-assisted mathematical and editorial reviews. No human peer-review or formal proof certificate is claimed. No Lean formalization was supplied or compiled.
+This verdict concerns a partial result. These are AI-assisted mathematical and editorial reviews. No human peer review is claimed. The edition reviewed above did not include a Lean formalization.
+
+## Lean formalization, 24 December 2026
+
+A Claude Opus 5.6 agent wrote the formalization in lean/. The coordinating Claude Opus 5.6 session, which did not write the proofs, then made these checks.
+
+- It rebuilt the project from a copy without compiled files of the project. Mathlib was taken from its compiled cache.
+- It compared the final Lean statements with Theorem 1 and Lemma 2 of the manuscript, including hypotheses, ranges and quantifiers.
+- It compared the definition of unitDistNum with the public source in Formal Conjectures.
+- It confirmed that the audited theorems depend only on propext, Classical.choice and Quot.sound, and that the sources contain no sorry, admit, native_decide or added axiom.
+- It replayed the six compiled modules with leanchecker.
+- It restated the value of f_d(n) with Mathlib notions only and proved that statement from the project's theorem (lean/Statement.lean).
+
+This check was made by the session that coordinated the formalization and is not an independent review. A further Claude agent, which had not seen the conclusions of that session, then read the package. It compared the Lean statements with the manuscript, searched the sources for added assumptions, and found no mathematical error. It asked for corrections to the accompanying text, which were made. It did not compile the project.
+
+The formal proof takes a different route in some steps, listed in lean/README.md. It certifies the statements and does not certify each step of the written proof.

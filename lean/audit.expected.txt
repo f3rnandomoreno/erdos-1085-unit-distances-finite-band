@@ -1,0 +1,71 @@
+def Erdos1085.unitDistNum.{u_1} : {X : Type u_1} → [MetricSpace X] → Finset X → ℕ :=
+fun {X} [MetricSpace X] s => {p ∈ s.sym2 | dist (Quot.out p).1 (Quot.out p).2 = 1}.card
+def Erdos1085.f : ℕ → ℕ → ℕ :=
+fun d n => ⨆ s, ⨆ (_ : s.card = n), unitDistNum s
+def Erdos1085.nonOrthNum.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → Finset E → ℕ :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] V =>
+  {p ∈ V.sym2 | ¬p.IsDiag ∧ inner ℝ (Quot.out p).1 (Quot.out p).2 ≠ 0}.card
+erdos_1085_main : ∀ (d n : ℕ),
+  3 ≤ d →
+    2 * d ≤ n →
+      ↑n ≤ (5 * ↑d - 3) / 2 →
+        ↑(f d n) = ↑(n.choose 2) - 4 * ↑n + 7 * ↑d ∧
+          (2 * ↑n ≤ 5 * ↑d - 4 →
+            ∀ (s : Finset (EuclideanSpace ℝ (Fin d))),
+              s.card = n → unitDistNum s = f d n → ∃ c, ↑s ⊆ Metric.sphere c (1 / √2))
+'Erdos1085.erdos_1085_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos_1085_band : ∀ (d n : ℕ), 3 ≤ d → 2 * d ≤ n → 2 * n + 3 ≤ 5 * d → f d n + 4 * n = n.choose 2 + 7 * d
+'Erdos1085.erdos_1085_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos_1085_band_int : ∀ (d n : ℕ), 3 ≤ d → 2 * d ≤ n → 2 * n + 3 ≤ 5 * d → ↑(f d n) = ↑(n.choose 2) - 4 * ↑n + 7 * ↑d
+'Erdos1085.erdos_1085_band_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos_1085_band_real : ∀ (d n : ℕ),
+  3 ≤ d → 2 * d ≤ n → ↑n ≤ (5 * ↑d - 3) / 2 → ↑(f d n) = ↑(n.choose 2) - 4 * ↑n + 7 * ↑d
+'Erdos1085.erdos_1085_band_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos_1085_band_upper : ∀ (d n : ℕ),
+  3 ≤ d →
+    2 * d ≤ n →
+      2 * n + 3 ≤ 5 * d →
+        ∀ (s : Finset (EuclideanSpace ℝ (Fin d))), s.card = n → unitDistNum s + 4 * n ≤ n.choose 2 + 7 * d
+'Erdos1085.erdos_1085_band_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos_1085_band_lower : ∀ (d n : ℕ),
+  3 ≤ d → 2 * d ≤ n → 2 * n + 3 ≤ 5 * d → ∃ s, s.card = n ∧ unitDistNum s + 4 * n = n.choose 2 + 7 * d
+'Erdos1085.erdos_1085_band_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos_1085_band_isGreatest : ∀ (d n : ℕ),
+  3 ≤ d →
+    2 * d ≤ n →
+      2 * n + 3 ≤ 5 * d → IsGreatest {m | ∃ s, s.card = n ∧ ↑(unitDistNum s) = m} (↑(n.choose 2) - 4 * ↑n + 7 * ↑d)
+'Erdos1085.erdos_1085_band_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos_1085_sphere : ∀ (d n : ℕ),
+  3 ≤ d →
+    2 * d ≤ n →
+      2 * n + 4 ≤ 5 * d →
+        ∀ (s : Finset (EuclideanSpace ℝ (Fin d))),
+          s.card = n → unitDistNum s = f d n → ∃ c, ↑s ⊆ Metric.sphere c (1 / √2)
+'Erdos1085.erdos_1085_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+orth_lemma : ∀ (r n : ℕ) (V : Finset (EuclideanSpace ℝ (Fin r))),
+  V.card = n → (∀ v ∈ V, ‖v‖ = 1) → 4 * ↑n - 7 * ↑r ≤ ↑(nonOrthNum V)
+'Erdos1085.orth_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+orth_lemma_eq : ∀ (r n : ℕ),
+  2 * r ≤ n → n ≤ 2 * r + 2 * (r / 2) → ∃ V, V.card = n ∧ (∀ v ∈ V, ‖v‖ = 1) ∧ ↑(nonOrthNum V) = 4 * ↑n - 7 * ↑r
+'Erdos1085.orth_lemma_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@comp_bound : ∀ {ι : Type u_1} [inst : Fintype ι] {M : Matrix ι ι ℝ},
+  (∀ (i j : ι), M i j = M j i) →
+    (∀ (i : ι), M i i = 1) →
+      (∀ (i j : ι), i ≠ j → M i j < 1) →
+        (∀ (x : ι → ℝ), (∀ (i : ι), ∑ j, M i j * x j = 0) → ∑ i, x i = 0) →
+          ∀ {U : Finset ι}, IsComp (adjM M) U → kerOn M U = ⊥ ∨ 4 * Module.finrank ℝ ↥(kerOn M U) + 2 ≤ deg2 (adjM M) U
+'Erdos1085.comp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@closed_bound : ∀ {ι : Type u_1} [inst : Fintype ι] {M : Matrix ι ι ℝ},
+  (∀ (i j : ι), M i j = M j i) →
+    (∀ (i : ι), M i i = 1) →
+      (∀ (i j : ι), i ≠ j → M i j < 1) →
+        (∀ (x : ι → ℝ), (∀ (i : ι), ∑ j, M i j * x j = 0) → ∑ i, x i = 0) →
+          ∀ (U : Finset ι), Closed (adjM M) U → kerOn M U = ⊥ ∨ 4 * Module.finrank ℝ ↥(kerOn M U) + 2 ≤ deg2 (adjM M) U
+'Erdos1085.closed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos_1085_band_mathlib : ∀ (d n : ℕ),
+  3 ≤ d →
+    2 * d ≤ n →
+      2 * n + 3 ≤ 5 * d →
+        IsGreatest {m | ∃ s, #s = n ∧ m = ↑(#({p ∈ s ×ˢ s | dist p.1 p.2 = 1}))} (2 * (↑(n.choose 2) - 4 * ↑n + 7 * ↑d))
+'erdos_1085_band_mathlib' depends on axioms: [propext, Classical.choice, Quot.sound]

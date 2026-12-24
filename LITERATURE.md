@@ -33,3 +33,13 @@ The current problem tracker lists the earlier note and a three-dimensional asymp
 Complete texts were checked for Swanepoel, van Wamelen, Balla-Letzter-Sudakov, Deaett-Hall, Füredi-Stanley, Mitchell-Narayan-Zimmer, Glazyrin-Park, the report and the earlier note. The public OCR text of the entire section 5.2 of Brass-Moser-Pach was read. The original complete texts of Brass (1997), Rosenfeld (1991), and Deaett (2011) were not recovered. Brass's dimension-four result is stated in the primary paper of van Wamelen. Rosenfeld and Deaett are cited through the exact theorem in the later primary paper of Deaett-Hall and the historical account in Balla-Letzter-Sudakov. Deaett's editorial abstract was also checked directly.
 
 This is a dated literature assessment. It supports the conventional qualification “to the best of our knowledge”. A search cannot establish that no equivalent result exists in unindexed literature. The publication decision uses the explicit comparison above, and the manuscript's mathematical proof is self-contained.
+
+## Lean developments, 24 December 2026
+
+GitHub code searches for the identifiers erdos_1085 and Erdos1085 in Lean files returned 87 files in 17 repositories. They are the statements in Formal Conjectures, copies or variants of those statements, and developments on the asymptotic bounds. The developments include
+
+- [xccElephant/erdos-lean-proofs](https://github.com/xccElephant/erdos-lean-proofs/tree/main/erdos1085), the upper bound of Erdős (1960) for dimension at least four;
+- [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents), files on dimensions two and three, dimension at least four, and odd dimension at least five;
+- [BeaconLight-Research/beaconlight-lean4-preprints-2027](https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027), Lenz lower bounds, including f_4(8)>=24. This is one half of a value already known from Brass and van Wamelen, which also lies in the range of Theorem 1.
+
+These files were searched as text and were not compiled. None of them contains the general formula of this note or the distinct-vector lemma.

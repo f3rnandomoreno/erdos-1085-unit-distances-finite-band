@@ -1,7 +1,7 @@
-Text (paper.tex, paper.pdf, README.md): Creative Commons Attribution 4.0 International (CC BY 4.0),
+Text (paper.tex, paper.pdf and all .md files): Creative Commons Attribution 4.0 International (CC BY 4.0),
 https://creativecommons.org/licenses/by/4.0/
 
-Code (all source files and scripts):
+Code (all source files and scripts, except as noted below):
 
 MIT License
 
@@ -19,3 +19,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
 OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Third-party material:
+
+The definitions unitDistNum and f in lean/Erdos1085/Defs.lean are taken from Formal Conjectures
+(https://github.com/google-deepmind/formal-conjectures), Copyright 2025 The Formal Conjectures Authors, under the
+Apache License, Version 2.0. The license text is in lean/LICENSE-APACHE-2.0.

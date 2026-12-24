@@ -18,7 +18,7 @@
 
 \title{\vspace{-7ex}Unit distances among $n$ points in $\R^d$ for $2d\le n\le(5d-3)/2$\\ (a finite range of Erd\H{o}s Problem \#1085)}
 \author{Fernando Moreno Ruiz}
-\date{23 December 2026\vspace{-2ex}}
+\date{23 December 2026. Lean formalization added 24 December 2026\vspace{-2ex}}
 
 \begin{document}
 \maketitle
@@ -28,7 +28,7 @@ Let $f_d(n)$ be the largest number of pairs at distance exactly $1$ among $n$
 distinct points of $\R^d$. We prove that $f_d(n)=\binom n2-4n+7d$ whenever
 $d\ge3$ and $2d\le n\le(5d-3)/2$. The main step is a lemma of independent
 interest: among $n$ distinct unit vectors of $\R^r$ at least $4n-7r$ pairs are
-not orthogonal. An elementary proof gives exact values in a finite cardinality range for each dimension. The general estimation problem, including the unresolved fixed-dimensional cases, remains open.
+not orthogonal. An elementary proof gives exact values in a finite cardinality range for each dimension. The theorem and the lemma are formalized in Lean~4. The general estimation problem, including the unresolved fixed-dimensional cases, remains open.
 \end{abstract}
 
 \section{Exact values near the cross-polytope}
@@ -210,9 +210,11 @@ For $d\ge6$, $f_d(n)=\binom n2-4n+7d$ for all $2d\le n\le3d$ if $d$ is even, and
 \item The programs include negative controls: altered inputs, or statements with one hypothesis removed, that must fail.
 \end{itemize}
 
+\paragraph{Lean formalization.} The directory \texttt{lean/} contains a proof in Lean~4 with Mathlib (both v4.36.0) of Theorem~\ref{main} in full (\texttt{erdos\_1085\_main}) and of Lemma~\ref{orth} (\texttt{orth\_lemma}, \texttt{orth\_lemma\_eq}). It has no \texttt{sorry} and uses only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The function $f_d(n)$ is the one defined in Formal Conjectures.\footnote{\url{https://github.com/google-deepmind/formal-conjectures}, revision \texttt{1888ddd}.} Some formal arguments differ from the text. In Case~1 the centre of the sphere is written explicitly as $\sum y_pp/\sum y_p$, in Case~2 the kernel of $M$ is bounded directly, and Lemma~\ref{comp} is proved without eigenvalues. Lean therefore certifies the statements, but not every step of the written proof. Conjecture~\ref{conj} is not formalized.
+
 \paragraph{Verification.} An independent Codex agent rederived the proof from the source manuscript. The accompanying exact-arithmetic programs check the constructions, examples, and deliberately altered inputs. These computations provide supplementary controls. The inequalities in Sections~2--4 are established by the proofs given here.
 
-\paragraph{AI disclosure.} The initial statement, proof, and programs were produced by Claude agents in Claude Code. Codex agents subsequently reviewed the proof, checked the literature, and prepared this edition. The model versions of the earlier Claude sessions were not independently established for this edition. Fernando Moreno Ruiz has not checked the mathematics by hand. This preprint has undergone AI-assisted review. Human peer review and proof-assistant formalization remain pending.
+\paragraph{AI disclosure.} The initial statement, proof, and programs were produced by Claude agents in Claude Code. Codex agents subsequently reviewed the proof, checked the literature, and prepared the edition of 23 December 2026. The model versions of the earlier Claude sessions were not independently established. The Lean formalization was written by a Claude Opus~5.6 agent in Claude Code. The coordinating Claude Opus~5.6 session rebuilt it from a clean copy, compared its statements with the paper, and wrote the paragraph above about it. Fernando Moreno Ruiz has not checked the mathematics by hand. This preprint has undergone AI-assisted review. Human peer review remains pending.
 
 \clearpage
 \begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
